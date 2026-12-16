@@ -83,8 +83,8 @@ Never name the providers Frank uses inside the app. Naming ServiceM8 as the job 
 
 ## The queue at hand-over
 
-- PR 2a: Integrations first, then Quotes, Messages and Forwarding.
-- PR 2b: Dashboard, Settings and the rest of Getting started.
+- PR 2a (#2): Integrations first, then Quotes, Messages and Forwarding.
+- PR 2b (#3): Dashboard, Settings and the rest of Getting started.
 - Both are open issues on frankquotes/frank-docs. Work them in the order the `ready` label sets.
 
 ## Idle and usage limits
