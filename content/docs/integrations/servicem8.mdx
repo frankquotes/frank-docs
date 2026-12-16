@@ -1,0 +1,102 @@
+---
+title: ServiceM8
+description: Connect ServiceM8, and Frank creates the job there when a customer accepts.
+---
+
+When a customer accepts a quote, Frank creates a job in ServiceM8 with the customer, the vehicle and the quote.
+
+## Before you connect
+
+- Frank must have switched integrations on for your workshop. See [Turning it on](/integrations/overview#turning-it-on).
+- You need to be an owner in Frank, and able to make an API key in ServiceM8.
+- Each accepted quote becomes a new job in ServiceM8. It counts towards the jobs in your ServiceM8 plan, like a job you add yourself. Depending on your plan, that can add to what ServiceM8 charges you.
+- The key gives Frank access to your whole ServiceM8 account. Frank only uses it for the work on this page.
+
+## Connect
+
+1. In ServiceM8, go to **Settings**, then **API Keys**, and make a key for Frank.
+2. In Frank, go to **Settings**, then **Integrations**.
+3. Paste the key into **API key**.
+4. Press **Connect**.
+
+The card shows **Connected**. Frank doesn't show the key again after that.
+
+## What each job carries
+
+- **The customer.** If ServiceM8 already has a client who matches, Frank uses that client and doesn't change their details. If not, Frank adds a new one.
+- **The job.** A Work Order with a Frank badge. It carries the problem, the vehicle and the quote's reference.
+- **The lines.** Parts, labour and fixed prices, each on its own line.
+- **The photos**, and a note with a link back to the quote in Frank.
+- **The address** of the department doing the work, if your workshop has departments.
+
+Staff notes, suppliers, part costs and videos stay in Frank.
+
+The job arrives on the Dispatch Board with no time set. You schedule it in ServiceM8. Frank never deletes a job there.
+
+<Callout title="Two clients with the same name">
+  If the name is taken but the contact details don't match, Frank adds a new client with a number after the name. If they are the same person, merge them in ServiceM8.
+</Callout>
+
+## Check how a job went across
+
+Open the quote in Frank and find the **Job system** card. Owners and staff both see it.
+
+| The card says | What it means |
+| --- | --- |
+| **Sending…** | Frank is creating the job now. |
+| A job number and **sent** | The job is in ServiceM8. Search for that number there. |
+| **Couldn't send.** | The card gives the reason. Fix it, then press **Retry**. |
+| **Needs reconnecting** | The key has stopped working. An owner reconnects in **Settings**. |
+| **Waiting for a department** | Choose a department on the quote, and Frank sends it. |
+| **Not sent** | Press **Send to ServiceM8** to send it. |
+
+If the customer hasn't accepted in Frank, **Send to ServiceM8** asks you to confirm first. Send it only if they've agreed by phone or in person.
+
+When a job can't be sent, Frank emails your workshop. The job also shows under [Needs attention](/quotes/lists#needs-attention) in **Jobs**.
+
+## Change a price after the job is sent
+
+- **A job agreed at the counter or by phone.** Use **Revise price** in Frank. Frank changes the same lines in ServiceM8 and adds a note there. Lines someone has already changed in ServiceM8 are left alone. See [Revise a job](/quotes/revising-a-job).
+- **A quote the customer accepted from their link.** If it has line items, change them in ServiceM8. If it has a single price, you can [revise it in Frank](/quotes/acceptance#revise-an-accepted-price). When the customer accepts the new price, update the job in ServiceM8 yourself. The card reminds you.
+- **A job already invoiced in ServiceM8.** Change it there.
+
+## Choose items and tax rates
+
+ServiceM8 puts each line of a job against an item. Frank adds its own items the first time it needs them, with names like **Frank: Parts** and **Frank: Labour**. Leave them priced at $0.00 in ServiceM8. The real price comes across on each job.
+
+To use your own items instead:
+
+1. Go to **Settings**, then **Integrations**.
+2. Under **Catalogue items and tax rates**, type your item for parts, labour, fixed-price lines or GST-free lines. Each one must be priced at $0.00 in ServiceM8.
+3. Press **Show this account's tax rates** if you want to pick a tax rate too.
+4. Press **Save changes**.
+
+Every field is optional. Leave one empty and Frank chooses.
+
+If **Charge GST on quotes** is off in your company settings, jobs go across without GST.
+
+## See the job's progress in Frank
+
+Frank can read a job's progress back from ServiceM8. Frank switches this on for each workshop.
+
+When it is on, the quote's **Job system** card shows where the job is up to in ServiceM8, when it is booked for, and whether it has been invoiced. It puts what you quoted beside what was invoiced. Owners see some extra figures.
+
+It updates overnight. Press **Refresh from ServiceM8** to check now. Frank only reads jobs it created, and customers never see any of this.
+
+## Find the customer from the rego
+
+Frank can also look for a car's owner when you type a rego on **New quote** or **New job**. Frank switches this on for each workshop.
+
+1. Type the **Rego**.
+2. If someone is found, the **Customer** card asks **Is this the customer?** Part of each person's details is hidden.
+3. Tap the right person. Their name, mobile and email are filled in.
+
+Tap **New customer** if it isn't them. Tap **Undo** if you chose the wrong one.
+
+## Disconnect
+
+1. Go to **Settings**, then **Integrations**.
+2. Press **Disconnect** and confirm.
+3. Delete the key in ServiceM8 too.
+
+Quotes accepted from then on aren't sent. Jobs already in ServiceM8 stay there.
