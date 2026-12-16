@@ -2,6 +2,7 @@
   "title": "Frank docs",
   "pages": [
     "index",
+    "frank-intelligence",
     "getting-started",
     "quote-request",
     "quotes",
