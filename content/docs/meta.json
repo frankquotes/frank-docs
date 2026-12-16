@@ -1,4 +1,15 @@
 {
   "title": "Frank docs",
-  "pages": ["index", "getting-started", "quote-request", "quotes", "messages", "forwarding", "integrations"]
+  "pages": [
+    "index",
+    "getting-started",
+    "quote-request",
+    "quotes",
+    "messages",
+    "forwarding",
+    "dashboard",
+    "settings",
+    "integrations",
+    "help"
+  ]
 }
