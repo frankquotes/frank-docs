@@ -1,0 +1,47 @@
+# One job, named `checks`, so the ruleset on main can require it. GitHub's standard runner, free on a public repo.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Words (em dashes, semicolons, deny list)
+        run: node scripts/check-words.mjs
+        env:
+          # One name per line. Empty on a fork's pull request, where the check says it skipped.
+          DOCS_DENY_NAMES: ${{ secrets.DOCS_DENY_NAMES }}
+
+      - name: Types
+        run: pnpm types:check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Site (pages, links, llms.txt, .md copies)
+        run: node scripts/check-site.mjs

@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Fumadocs and Next.js
+.source
+next-env.d.ts
+*.tsbuildinfo

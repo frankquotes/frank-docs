@@ -1,0 +1,10 @@
+# posthog-js depends on core-js, whose install script only prints a funding notice.
+allowBuilds:
+  core-js: false
+
+# pnpm holds back packages published in the last day. The brief pins the newest Fumadocs 16.20 patch, which is newer
+# than that, so these exact versions are let through. Nothing else is.
+minimumReleaseAgeExclude:
+  - fumadocs-core@16.20.6
+  - fumadocs-mdx@16.1.3
+  - fumadocs-ui@16.20.6
