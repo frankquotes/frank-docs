@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteName, template: `%s | ${siteName}` },
   description: siteDescription,
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/frank.png', apple: '/frank.png' },
 }
 
 export const viewport: Viewport = {
