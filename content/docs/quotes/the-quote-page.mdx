@@ -5,7 +5,7 @@ description: Everything about one request, in three groups.
 
 Tap a request in **Quotes** or **Jobs** to open its page.
 
-The top shows the reference, the rego, the status and the car. Under that is a short summary: the price, when the request came in and how, and how long the quote is valid.
+The top shows the reference, the rego, the status and the car. A priced quote that hasn't gone to the customer says **Not sent yet**. Once you send it, or copy its link, it says **Waiting on customer**. Under that is a short summary: the price, when the request came in and how, and how long the quote is valid.
 
 The page has three groups. The bar near the top jumps between them.
 
@@ -13,14 +13,18 @@ The page has three groups. The bar near the top jumps between them.
 
 The top right of the page has a main button and **More actions**. When you scroll down, they move to the bar.
 
-The main button is what the request needs next. A waiting message or question comes first, then a failed send, then a price to confirm. After that it goes by status. It might say **Message customer**, **Price the quote**, **Add the price** or **Send quote**. A **Rejected** request has no main button.
+The main button is what the request needs next. A waiting message or question comes first, with **Reply**. Then a failed send, then a price to confirm.
+
+After that it follows the quote: **Add price**, then **Send quote**, then **Customer said yes**. If Frank can't email or text the customer, **Copy link** takes the place of **Send quote**. On a job, or a quote that has expired, it is usually **Message customer**.
+
+**Message customer** sits beside the main button, unless the main button already opens your messages. A **Rejected** request has no main button.
 
 **More actions** lists the common actions in the same order every time. It only shows what you can do on this request:
 
 - **Message customer**
 - **Send quote**
-- **Customer said yes by phone**. See [If the customer says yes by phone](/quotes/acceptance#if-the-customer-says-yes-by-phone).
-- **Edit quote**
+- **Customer said yes**. See [If the customer says yes by phone](/quotes/acceptance#if-the-customer-says-yes-by-phone).
+- **Edit price**
 - **Forward to another workshop**
 - **Record their answer**
 - **Edit details**
@@ -46,8 +50,10 @@ What the customer sent, and what the workshop found.
 
 What you price, and what the customer is sent.
 
+The **Quote** group opens on the price.
+
+- **Price.** The price, the valid until date and your notes. See [Pricing](/quotes/pricing).
 - **Messages.** Your conversation with the customer. See [Messages](/messages/conversation).
-- **Manage.** The price, the valid until date and your notes. See [Pricing](/quotes/pricing).
 - **Customer link.** Send the quote. See [Send a quote](/quotes/sending).
 - **Forward.** Pass the request to another business. See [Forward a request](/forwarding/forward-a-request).
 - **Job system.** Shows if your workshop has connected one. See [ServiceM8](/integrations/servicem8).
@@ -75,7 +81,7 @@ If your workshop has departments, each request belongs to one. Change it under *
 
 ## Staff notes
 
-**Staff notes** are on the **Manage** card. Only your team sees them.
+**Staff notes** are on the **Price** card. Only your team sees them.
 
 ## If you leave without saving
 
