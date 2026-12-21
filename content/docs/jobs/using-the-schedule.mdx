@@ -1,0 +1,157 @@
+---
+title: Using the Schedule
+description: See who is on what, read a booking card, and find the jobs still to book.
+---
+
+The Schedule shows your techs' work, one lane per tech. Open it from **Schedule** in the menu.
+
+The Schedule shows in the menu only when Jobs is turned on for your workshop. When it is off, there is no **Schedule** in the menu.
+
+> **Gap:** The Schedule page itself is frank PR #616, which hasn't merged yet. This page describes that PR.
+
+> **Gap:** Who can see and do what on the Schedule isn't set yet, and comes with roles (frank #619).
+
+## Find your way around
+
+The bar at the top has:
+
+- the back and forward arrows, with **Today** between them
+- the day or days you are looking at
+- the view switch: **Day**, **3 days** and **5 days**
+- **Wall**, which opens the wall screen. It isn't there on a phone.
+
+Under the bar is the colour key. It shows each job kind's colour: **Tyres**, **Pink slip**, **Blue slip**, **Service**, **Repair**, **Diagnosis** and **Uncategorised**.
+
+On **Day**, the arrows move one day at a time. On **3 days** and **5 days**, they move a whole range at a time. **Today** takes you back to today.
+
+The address keeps the day, the view and the shop. So a reload, the back button or a shared link opens the same board.
+
+If your workshop has more than one shop with Jobs turned on, a shop switch sits above the board. Tap a shop's name to see its Schedule.
+
+If the board can't load, the page says **The Schedule didn't load. Refresh to try again.**
+
+On a phone the Schedule shows a list by tech instead of the board. See [The Schedule on your phone](/jobs/schedule-on-your-phone).
+
+> **Gap:** **Book a job**, moving a booking and giving a job to a tech aren't on the Schedule yet, and come after frank PR #616.
+
+## Day
+
+**Day** shows one day as a timeline. The hours run left to right along the top, with one lane for each tech.
+
+- The tech's name and their hours for the day are at the start of each lane, like "7 am to 3:30 pm". A tech who isn't working that day shows **Day off**.
+- Hours outside a tech's shift are hatched with fine lines.
+- On today, a red line marks the time now.
+- Each booking is a card, placed at its start time. Its width is how long it takes.
+- When two bookings for one tech overlap, the cards stack one under the other, so neither hides.
+- A day booking has no set time. Its card has a dashed border.
+
+Tap a card to open the job. See [The quote page](/quotes/the-quote-page).
+
+> **Gap:** Dragging a card to move it isn't built yet, so **Undo last move** shows under the board but can't be pressed (after frank PR #616).
+
+## 3 days and 5 days
+
+**3 days** and **5 days** show lists, not timelines. Each tech has a row, with one box for each day. The days counted are the days any of your techs work.
+
+- Each day's heading shows the date, and the hours booked against the hours your techs have, like "24 h 15 of 31 h". Today's heading is darker.
+- Each box has a bar that fills as the day is booked. It is green while there is room, yellow when the day is nearly full, and red when it is over.
+- The jobs in a box are in time order. A day booking comes first and shows **Day** in place of a time.
+- Each row shows the start time, the car, the rego and how long it takes. When a row is short of room, the length goes first, then the rego, so the car always shows. On **5 days** the rows are narrower and the time is shorter.
+- A day a tech doesn't work shows **Day off**.
+
+Tap a row to open the job.
+
+## What a booking card shows
+
+The card's big line is the car's model, like Corolla. The rego is on the smaller line under it. If Frank doesn't know the model, the card shows the rego alone. On a narrow card the words turn to read from bottom to top.
+
+### Colour
+
+Colour means work left to do.
+
+- A booking that isn't finished is filled with its job kind's colour. Check the colour key above the board.
+- A booking with no kind yet is **Uncategorised**, with its own colour.
+- A finished booking loses its colour. It is plain white, or hollow in the dark theme. So as the day runs, white builds up on the left.
+- Once a finished job has been checked and released, its card has a green tick.
+
+A coloured card on the red line with no strip is under way. There is no separate "in progress" label.
+
+> **Gap:** Whether a colour you pick for a job kind in Settings shows on the Schedule isn't settled yet.
+
+### The strip on the right
+
+A card that needs attention has a strip down its right edge. A card has one strip at most. If more than one applies, it shows the first in this list:
+
+- **Running over.** Red. The job has started and has gone past its booked time.
+- **Late start.** Yellow. Its start time has passed and nobody has started it.
+- **Waiting.** A darker shade of the card's own colour. The customer is waiting at the workshop for the car.
+- **To check.** Green. The tech has finished, and the job hasn't been checked yet.
+
+**Running over** and **Late start** only show on today, and never on a day booking, which has no start time.
+
+On a card too narrow for the words, the strip is a plain coloured edge. On **3 days** and **5 days**, each row has the strip's colour as a thin edge on its right, with no words.
+
+## The warnings line
+
+Under the board is a line of warnings, each with a yellow dot. A warning never stops you. It is there so you can decide.
+
+Today the Schedule warns when a job kind needs a skill and the tech it is booked on doesn't have it. The warning names the car, the tech and the time, and ends with **Move it, or keep it.** The skill comes from **Needs skill** on the job kind in Settings.
+
+> **Gap:** Warnings for clashes and for a tech booked over their hours aren't built yet (not in frank PR #616).
+
+## The rail
+
+The rail sits beside the board. On a smaller screen it moves under the board.
+
+On **Day** the rail has three lists:
+
+- **Finished, to check**
+- **To book**
+- **Parked, waiting on parts**
+
+On **3 days** and **5 days** the rail has **To book**, and the load for each day in the range under **Load, next 3 days** or **Load, next 5 days**.
+
+When **Finished, to check** is empty, it says **Nothing to check**. When **Parked, waiting on parts** is empty, it says **No parked jobs**.
+
+> **Gap:** **Finished, to check** and **Parked, waiting on parts** stay empty until their lists, and checking a finished job from the rail, are built (not in frank PR #616).
+
+## To book
+
+**To book** lists the work that isn't on the board yet:
+
+- every **Accepted** or **Booked** job with nothing booked on the Schedule, on any day
+- bookings on the days you are looking at that don't have a tech yet
+
+If a booking is cancelled, its job comes back to **To book**. A job your job system says is finished doesn't show.
+
+Each item has a dashed border. It shows the job kind's colour, the car, the rego and how long the job takes, with a short line on what the job is for. A job that hasn't been booked yet shows the **Uncategorised** colour.
+
+On **3 days** and **5 days**, a booking with no tech also shows its day in yellow, like "Today, no tech".
+
+The number beside **To book** counts every job still to book. The list shows the newest. When there are more, a line under the list says how many show, like "Showing the newest 50 of 64.", with **See all**. **See all** opens the **Jobs** list.
+
+When there is nothing to book, it says **All booked**.
+
+> **Gap:** Booking a job from **To book**, or dragging it onto a tech's lane, comes after frank PR #616.
+
+> **Gap:** **To book** doesn't show the customer's preferred day yet (not in frank PR #616).
+
+## The wall screen
+
+The wall screen is a big view of today for a screen in the workshop. Press **Wall** at the top of the Schedule to open it. It shows the shop you were looking at.
+
+Customers can see the wall. So it shows the rego, the car, the job kind and the times. It never shows a customer's name, a phone number, or the line on what the job is for. Cards on the wall can't be tapped.
+
+The wall shows:
+
+- your workshop's name, today's date, the colour key and the time
+- the counts: **to check**, **to book** and **parked**. When some parked jobs need an update, a yellow badge says how many, like "2 to update".
+- today's board, with the red line for the time now. The lanes share the screen, so the text is large enough to read across the floor.
+
+When nothing is booked, it says **Nothing booked today**.
+
+The wall keeps itself up to date. You don't need to refresh it.
+
+To leave, move the mouse or touch the screen, then press **Exit** at the top right. You can also press Escape on a keyboard. **Exit** fades away again after a few seconds. Tapping anywhere else does nothing, so a bumped mouse never closes the wall.
+
+> **Gap:** The **to check** and **parked** counts on the wall stay at 0 until those lists are built.

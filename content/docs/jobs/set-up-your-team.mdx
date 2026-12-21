@@ -1,0 +1,125 @@
+---
+title: Set up your team for Jobs
+description: Add your techs, their shop, hours, skills and speed, and set up your job kinds. For owners.
+---
+
+Go to **Settings**, then **Jobs**. The **Jobs** section only shows when Jobs is turned on for your workshop. If it isn't, Frank says **Jobs is not turned on for this workshop.**
+
+> **Gap:** Who can change techs and job kinds, once roles land. Today only owners can (frank #619).
+
+The section has two parts, **Techs** and **Job kinds**. Each one is closed when you open the page. Beside its name you see how many are turned on, like **3 turned on**, or **None**.
+
+## Add a tech
+
+A tech is someone on your [team](/settings/team). Invite them there first.
+
+1. Open **Techs**.
+2. Under **Add a tech**, pick their name from **Choose a person**.
+3. Their details open straight away. Set them up as below.
+4. Press **Done**.
+
+A new tech starts with Monday to Friday hours, as an **Employee**, with no skills. If your workshop has shops, they start in your first one.
+
+Only people still on your team show in the list. Someone already listed as a tech doesn't show again.
+
+If you have no techs yet, the list says **No techs yet**.
+
+## A tech's details
+
+Press **Edit** on a tech to open their details. Press **Done** to close them.
+
+### Shop
+
+Choose the **Shop** they work from, or **No shop**. You only see **Shop** if your workshop has [departments](/settings/company#departments).
+
+### Employment
+
+Choose **Employee** or **Contractor**.
+
+### Speed
+
+**Time multiplier** sets how fast a tech works. **Booking times are multiplied by this.** Leave it at 1 for a tech who works at standard speed. Type a bigger number for someone who takes longer, like an apprentice. It takes one decimal place, like 1.5.
+
+A tech above 1 shows a badge beside their name, like **apprentice ×1.5**.
+
+If the number won't work, Frank says **Enter a number from 1.0 to 5.0.**
+
+### Hours
+
+Under **Hours**, each day has a switch. Turn a day on for the days they work, and set the start and finish times.
+
+- **Add a break** adds a break inside that day. Press the cross beside a break to remove it.
+- **Copy to other days** gives every other day they work the same hours and breaks. Days they don't work stay off.
+
+When you turn a day on, it starts with the hours of the nearest day before it that they work.
+
+Frank checks the times as you go:
+
+- **End must be after start.**
+- **A break must be inside the hours.**
+- **A break must end after it starts.**
+- **Breaks cannot overlap.**
+
+The tech's row shows a short summary of their hours, or **No hours** if they don't work any day.
+
+### Skills
+
+**Skills** are the tickets and jobs a tech can do, like rego inspections or wheel alignments.
+
+1. Type a skill in the box that says **e.g. alignment**.
+2. Press **Add**, or press Enter.
+
+Press **rego** to add it in one tap. Frank writes skills in lower case, with an underscore between words, so "Wheel alignment" becomes wheel_alignment.
+
+To remove a skill, press it.
+
+A job kind can need a skill. On the [Schedule](/jobs/using-the-schedule), a job given to a tech without that skill shows a warning. It doesn't stop the booking.
+
+## Order and switching off
+
+Each tech has arrows to move them up or down the list.
+
+The switch at the end of the row turns a tech on or off. A tech you switch off stays on the list, greyed out, so you can turn them back on later.
+
+### When someone leaves
+
+If a tech is no longer on your team but is still switched on, their row says so, like **Sam no longer has access. Switch them off to save.** Press **Switch off**, then save.
+
+A tech who has left the team shows as **Past team member**.
+
+## Job kinds
+
+Frank has six job kinds: **Tyres**, **Pink slip**, **Blue slip**, **Service**, **Repair** and **Diagnosis**. You can't add your own. You can change each one, put them in your order, and switch off the ones you don't do.
+
+Each row shows its colour, its name, and its standard time, like **30 min · needs rego**.
+
+Press **Edit** on a job kind to change it.
+
+- **Standard minutes** is how long this kind of job usually takes. Leave it empty to use the time on the quote's labour lines. The row then says **From labour lines**.
+- **Needs skill** picks a skill a tech should have for this kind, or **None**. The list has every skill your techs have, plus rego.
+- **Colour** is the colour this kind shows in on the Schedule. Pick one of six.
+
+> **Gap:** In frank PR #616 the Schedule uses a fixed colour for each kind, so the colour you pick here doesn't show there yet.
+
+If the minutes won't work, Frank says **Enter whole minutes from 5 to 1440, or leave it empty.**
+
+Both slips start out needing rego.
+
+## Save your changes
+
+When you change something, a bar at the bottom of Settings says **Unsaved changes**.
+
+- **Save changes** saves your techs and job kinds with everything else you changed in Settings. Frank says **Changes saved**.
+- **Discard** puts everything back as it was.
+
+If something needs fixing, the bar says **Jobs: Fix the highlighted fields.** and opens **Techs** for you.
+
+If someone else changed the list while you had it open, Frank says **This list changed. Reload the page and try again.**
+
+If Frank can't show your techs, the section says **Couldn't load techs and job kinds.** Reload the page.
+
+## Who can complete jobs
+
+If every active person on your team is marked as a tech in [Team](/settings/team), **Techs** shows this line: **Only an owner can complete jobs, because every staff member is a tech.**
+
+> **Gap:** Who can complete a job will follow the new roles, not the tech mark, once roles land (frank #619).
