@@ -14,9 +14,15 @@ export const source = loader({
   source: docs.toFumadocsSource(),
 })
 
-// /llms.txt, /llms-full.txt and a Markdown copy of every page (/getting-started/signing-in.md).
-export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title}
+type DocsPage = ReturnType<typeof source.getPages>[number]
 
-${page.data.description ? `${page.data.description}\n\n` : ''}${await page.data.getText('processed')}`,
-})
+// One page as Markdown: its title, its description, then its text. The .md copies, /llms-full.txt and the MCP
+// server (lib/docs-mcp.ts) all use this, so an AI reads exactly what a person reads.
+export async function pageMarkdown(page: DocsPage) {
+  return `# ${page.data.title}
+
+${page.data.description ? `${page.data.description}\n\n` : ''}${await page.data.getText('processed')}`
+}
+
+// /llms.txt, /llms-full.txt and a Markdown copy of every page (/getting-started/signing-in.md).
+export const docsLlms = llms(source, { renderPage: pageMarkdown })
