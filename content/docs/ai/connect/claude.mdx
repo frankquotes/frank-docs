@@ -1,0 +1,44 @@
+---
+title: Claude
+description: Add Frank's docs to Claude on the web, desktop and phone, and to Claude Code.
+---
+
+Answers how-to questions from Frank's help docs. It can't see your workshop or customers. Nothing you ask is stored.
+
+## Claude on the web and desktop
+
+1. In Claude, open [your connectors](https://claude.ai/customize/connectors).
+2. Press **Add**, then choose to add a custom connector.
+3. Name it Frank docs.
+4. Paste the address: `https://docs.frankquotes.com/mcp`
+5. When Claude asks how to sign in, choose no sign-in.
+6. Press **Add**.
+
+On the Free plan you can add one custom connector. On a Team or Enterprise plan, an owner adds it for everyone, then each person presses **Connect**.
+
+## Claude on your phone
+
+1. Add it on the web or desktop first, as above.
+2. Sign in to the Claude app on your phone. It carries over next time you sign in.
+
+## Claude Code
+
+1. In a terminal, run:
+
+   ```
+   claude mcp add --transport http --scope user frank-docs https://docs.frankquotes.com/mcp
+   ```
+
+   `--scope user` makes it work in every project, not just the folder you're in.
+
+2. Start Claude Code and type `/mcp`. **frank-docs** should show as connected.
+
+## Try it
+
+Ask: "How do I send a quote in Frank?"
+
+## If it doesn't work
+
+Email [support@frankquotes.com](mailto:support@frankquotes.com) with the name of your assistant and what it says. See also [Troubleshooting](/ai/troubleshooting).
+
+Steps change: see Claude's own guides, [Get started with custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Use connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) and [Claude Code and MCP](https://code.claude.com/docs/en/mcp).
