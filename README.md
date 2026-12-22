@@ -22,7 +22,12 @@ node scripts/check-words.mjs
 pnpm types:check
 pnpm build
 node scripts/check-site.mjs
+node scripts/check-mcp.mjs
 ```
+
+## The MCP server
+
+`docs.frankquotes.com/mcp` lets any AI assistant read these docs (F-369). The tools are in `lib/docs-mcp.ts`, with comments, and the route is `app/mcp/route.ts`. It is read-only and public, and it never logs what people ask. `scripts/check-mcp.mjs` calls every tool against a local build. When a known issue is fixed, remove its entry from `content/docs/known-issues.mdx` in the same batch.
 
 ## Add a page
 

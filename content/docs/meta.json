@@ -11,6 +11,8 @@
     "dashboard",
     "settings",
     "integrations",
+    "known-issues",
+    "use-with-ai",
     "help"
   ]
 }
