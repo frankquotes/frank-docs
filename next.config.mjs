@@ -9,8 +9,9 @@ const config = {
     return [
       // F-369: the page was called What's fixed before it became Release notes.
       { source: '/whats-fixed', destination: '/release-notes', permanent: true },
-      // F-369: the single AI page became the Ask your AI section.
-      { source: '/use-with-ai', destination: '/ai/overview', permanent: true },
+      // F-369: the single AI page became the Ask your AI section, whose overview is /ai.
+      { source: '/use-with-ai', destination: '/ai', permanent: true },
+      { source: '/ai/overview', destination: '/ai', permanent: true },
     ]
   },
   async rewrites() {
