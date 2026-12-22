@@ -7,7 +7,7 @@ The Schedule shows your techs' work, one lane per tech. Open it from **Schedule*
 
 The Schedule shows in the menu only when Jobs is turned on for your workshop. When it is off, there is no **Schedule** in the menu.
 
-> **Gap:** Who can see and change the Schedule comes with roles (frank #619), and until then every staff member can book, move and give a job to a tech.
+Owners and staff can book jobs, move them and give them to a tech.
 
 ## Find your way around
 
@@ -55,7 +55,7 @@ Each day uses that tech's own hours for that day. Under the tech's name are thei
 - Each row shows the start time, the car, the rego and how long it takes. When a row is short of room, the length goes first, then the rego, so the car always shows. On **5 days** the rows are narrower and the time is shorter.
 - A day a tech doesn't work shows **Day off**.
 
-Tap a row to open the job. To move a booking on a laptop, tap its card on **Day**.
+Tap a row to open the job. To move a booking, drag it to another day or tech. See [Drag a booking](#drag-a-booking).
 
 ## What a booking card shows
 
@@ -71,8 +71,6 @@ Colour means work left to do.
 - Once a finished job has been checked and released, its card has a green tick.
 
 A coloured card on the red line with no strip is under way. There is no separate "in progress" label.
-
-> **Gap:** Whether a colour you pick for a job kind in Settings shows on the Schedule isn't settled yet.
 
 ### The strip on the right
 
@@ -93,25 +91,13 @@ Under the board is a line of warnings, each with a yellow dot. A warning never s
 
 Today the Schedule warns when a job kind needs a skill and the tech it is booked on doesn't have it. The warning names the car, the tech and the time, and ends with **Move it, or keep it.** The skill comes from **Needs skill** on the job kind in Settings.
 
-This line doesn't cover clashes or hours yet. The **Book a job**, **Give to a tech** and **Move booking** panels do. See [Warnings while you choose](#warnings-while-you-choose).
-
-> **Gap:** The warnings line under the board doesn't warn about clashes or a tech booked over their hours yet.
+For clashes and hours, use the **Book a job**, **Give to a tech** and **Move booking** panels. See [Warnings while you choose](#warnings-while-you-choose).
 
 ## The rail
 
 The rail sits beside the board. On a smaller screen it moves under the board.
 
-On **Day** the rail has three lists:
-
-- **Finished, to check**
-- **To book**
-- **Parked, waiting on parts**
-
-On **3 days** and **5 days** the rail has **To book**, and the load for each day in the range under **Load, next 3 days** or **Load, next 5 days**.
-
-When **Finished, to check** is empty, it says **Nothing to check**. When **Parked, waiting on parts** is empty, it says **No parked jobs**.
-
-> **Gap:** **Finished, to check** and **Parked, waiting on parts** stay empty until their lists, and checking a finished job from the rail, are built (not in frank PR #616).
+The rail has **To book**. On **3 days** and **5 days** it also has the load for each day in the range, under **Load, next 3 days** or **Load, next 5 days**.
 
 ## To book
 
@@ -131,10 +117,6 @@ The number beside **To book** counts every job still to book. The list shows the
 When there is nothing to book, it says **All booked**.
 
 Each job has a **Book** button. See [Book a job](#book-a-job). A booking that doesn't have a tech yet has **Give to a tech** instead. See [Give a booking to a tech](#give-a-booking-to-a-tech).
-
-> **Gap:** Dragging a job from **To book** onto a tech's lane isn't built yet.
-
-> **Gap:** **To book** doesn't show the customer's preferred day yet (not in frank PR #616).
 
 ## Book a job
 
@@ -196,7 +178,6 @@ When the move is saved, a message says **Moved**. If it isn't, the message says 
 
 On a phone, tapping a booking opens the **Move booking** screen instead. See [The Schedule on your phone](/jobs/schedule-on-your-phone).
 
-
 ## Drag a booking
 
 On **Day**, drag a card that isn't finished:
@@ -232,8 +213,6 @@ While Frank reads that day, it says **Reading that day…**. Then the day is add
 
 There are no warnings until you pick a tech and a time. **No tech yet** has none.
 
-> **Gap:** The warnings don't check the time promised to the customer yet.
-
 ## The wall screen
 
 The wall screen is a big view of today for a screen in the workshop. Press **Wall** at the top of the Schedule to open it. It shows the shop you were looking at.
@@ -243,7 +222,7 @@ Customers can see the wall. So it shows the rego, the car, the job kind and the 
 The wall shows:
 
 - your workshop's name, today's date, the colour key and the time
-- the counts: **to check**, **to book** and **parked**. When some parked jobs need an update, a yellow badge says how many, like "2 to update".
+- the counts: **to check**, **to book** and **parked**
 - today's board, with the red line for the time now. The lanes share the screen, so the text is large enough to read across the floor.
 
 When nothing is booked, it says **Nothing booked today**.
@@ -251,5 +230,3 @@ When nothing is booked, it says **Nothing booked today**.
 The wall keeps itself up to date. You don't need to refresh it.
 
 To leave, move the mouse or touch the screen, then press **Exit** at the top right. You can also press Escape on a keyboard. **Exit** fades away again after a few seconds. Tapping anywhere else does nothing, so a bumped mouse never closes the wall.
-
-> **Gap:** The **to check** and **parked** counts on the wall stay at 0 until those lists are built.

@@ -1,4 +1,8 @@
 {
   "title": "Jobs",
-  "pages": ["set-up-your-team", "using-the-schedule", "schedule-on-your-phone", "your-day"]
+  "pages": [
+    "set-up-your-team",
+    "using-the-schedule",
+    "schedule-on-your-phone"
+  ]
 }
