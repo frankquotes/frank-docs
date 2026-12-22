@@ -4,7 +4,7 @@
 // - opens every page in the sitemap and every internal link and image on those pages. Each must answer 200, and a
 //   link to a heading (#part) must find that heading on its page
 // - checks /llms.txt lists every page, and each page's .md copy starts with the page's title
-// - checks an unknown address answers 404, and the old addresses /whats-fixed and /use-with-ai, and /ai, redirect
+// - checks an unknown address answers 404, and the old addresses /whats-fixed, /use-with-ai and /ai/overview redirect
 //
 // Usage: node scripts/check-site.mjs [port]. Nothing is left running: the server stops when the check ends.
 
@@ -100,7 +100,7 @@ try {
 
   const missing = await get('/no-such-page')
   if (missing.status !== 404) problems.push(`/no-such-page answered ${missing.status}, not 404.`)
-  for (const [from, to] of [['/whats-fixed', '/release-notes'], ['/use-with-ai', '/ai/overview'], ['/ai', '/ai/overview']]) {
+  for (const [from, to] of [['/whats-fixed', '/release-notes'], ['/use-with-ai', '/ai'], ['/ai/overview', '/ai']]) {
     const moved = await fetch(`${origin}${from}`, { redirect: 'manual' })
     if (moved.status !== 308 || !moved.headers.get('location')?.endsWith(to))
       problems.push(`${from} answered ${moved.status} to ${moved.headers.get('location')}, not 308 to ${to}.`)
