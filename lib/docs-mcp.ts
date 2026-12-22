@@ -1,8 +1,8 @@
 // Frank's docs as an MCP server (F-369).
 //
 // MCP (Model Context Protocol) is a standard way for an AI assistant to call tools on a server. An assistant that
-// connects to https://docs.frankquotes.com/mcp gets the four tools below, and can answer "How do I use Frank?",
-// "How do I get this done?" and "Is this a known issue?" from the published pages.
+// connects to https://docs.frankquotes.com/mcp gets the three tools below, and can answer "How do I use Frank?" and
+// "How do I get this done?" from the published pages.
 //
 // What this server is, and isn't:
 // - Read-only. It only reads the pages in content/docs, the same ones the site shows. Nothing writes.
@@ -24,13 +24,10 @@ export const MAX_INPUT = 500
 // How many pages search_docs returns.
 const SEARCH_LIMIT = 5
 
-// The Known issues page's slug: content/docs/known-issues.mdx.
-const KNOWN_ISSUES_SLUG = ['known-issues']
-
 // What the server tells an assistant when it connects. Clients usually show this to the model.
 export const instructions = `These are the help docs for Frank, the quoting app for vehicle workshops at app.frankquotes.com. Workshop owners and staff read them.
 
-Use search_docs to find the pages about a task, then read_page to read one in full before you answer. Use list_pages to see everything. When someone describes something that looks wrong in Frank, check known_issues first.
+Use search_docs to find the pages about a task, then read_page to read one in full before you answer. Use list_pages to see everything.
 
 Answer from these pages only, and use the words Frank shows on screen. Give the page's address so the person can read it too.
 
@@ -149,23 +146,6 @@ export function registerDocsTools(server: McpServer) {
           .map((page) => `- ${page.data.title} (${pageUrl(page.url)})${page.data.description ? `: ${page.data.description}` : ''}`)
           .join('\n'),
       ),
-  )
-
-  // 4. known_issues: the Known issues page.
-  server.registerTool(
-    'known_issues',
-    {
-      title: 'Frank known issues',
-      description:
-        'Read the list of known problems in Frank that a workshop might notice, with what to do for now and whether a fix is coming. Use it when someone says something in Frank looks wrong or isn\'t working.',
-      inputSchema: z.object({}),
-      annotations: { readOnlyHint: true, openWorldHint: false },
-    },
-    async () => {
-      const page = source.getPage(KNOWN_ISSUES_SLUG)
-      if (!page) return notFound('The Known issues page is missing.')
-      return text(`${pageUrl(page.url)}\n\n${await pageMarkdown(page)}`)
-    },
   )
 
   // Each page as a resource too, at docs://<slug> (docs://index for the home page), for clients that browse

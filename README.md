@@ -27,7 +27,7 @@ node scripts/check-mcp.mjs
 
 ## The MCP server
 
-`docs.frankquotes.com/mcp` lets any AI assistant read these docs (F-369). The tools are in `lib/docs-mcp.ts`, with comments, and the route is `app/mcp/route.ts`. It is read-only and public, and it never logs what people ask. `scripts/check-mcp.mjs` calls every tool against a local build. When a known issue is fixed, remove its entry from `content/docs/known-issues.mdx` in the same batch.
+`docs.frankquotes.com/mcp` lets any AI assistant read these docs (F-369). The tools are in `lib/docs-mcp.ts`, with comments, and the route is `app/mcp/route.ts`. It is read-only and public, and it never logs what people ask. `scripts/check-mcp.mjs` calls every tool against a local build. `content/docs/whats-fixed.mdx` lists only fixes that have merged in Frank, one plain line each, added in the normal batches. Never list an open bug anywhere on the site.
 
 ## Add a page
 

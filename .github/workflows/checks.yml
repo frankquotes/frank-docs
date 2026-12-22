@@ -46,5 +46,5 @@ jobs:
       - name: Site (pages, links, llms.txt, .md copies)
         run: node scripts/check-site.mjs
 
-      - name: MCP (the /mcp server's four tools, F-369)
+      - name: MCP (the /mcp server's three tools, F-369)
         run: node scripts/check-mcp.mjs

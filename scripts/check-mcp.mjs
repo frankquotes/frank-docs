@@ -2,12 +2,11 @@
 // does, then checks the shape of every answer:
 //
 // - the server says hello, with its name and the instructions, which end with the support address
-// - it lists exactly the four tools, each with a description and a 500-character cap on its text input
+// - it lists exactly the three tools, each with a description and a 500-character cap on its text input
 // - search_docs finds the Send a quote page for "send a quote", with an address and an excerpt
 // - read_page reads a page by its address, its path and its .md path, and answers "not found" for anything else,
 //   including ../ paths, without ever showing a file path
 // - list_pages lists every page in /llms.txt
-// - known_issues reads the Known issues page
 // - each page is a resource at docs://<slug>
 // - text over 500 characters is refused
 //
@@ -86,11 +85,11 @@ try {
     "initialize: the instructions don't end with the support address.",
   )
 
-  // The four tools
+  // The three tools
   const tools = (await rpc('tools/list')).result?.tools ?? []
   const names = tools.map((t) => t.name).sort()
   check(
-    JSON.stringify(names) === JSON.stringify(['known_issues', 'list_pages', 'read_page', 'search_docs']),
+    JSON.stringify(names) === JSON.stringify(['list_pages', 'read_page', 'search_docs']),
     `tools/list gave ${names.join(', ')}.`,
   )
   for (const tool of tools) {
@@ -130,10 +129,6 @@ try {
   for (const path of paths.filter((p) => p !== '/index'))
     check(listed.text.includes(`https://docs.frankquotes.com${path}`), `list_pages doesn't list ${path}.`)
 
-  // known_issues
-  const issues = await callTool('known_issues')
-  check(!issues.isError && issues.text.includes('# Known issues'), "known_issues didn't read the Known issues page.")
-
   // Resources
   const resources = (await rpc('resources/list')).result?.resources ?? []
   check(resources.some((r) => r.uri === 'docs://quotes/sending'), 'resources/list has no docs://quotes/sending.')
@@ -153,4 +148,4 @@ if (problems.length) {
   console.error(`MCP check failed:\n- ${problems.join('\n- ')}`)
   process.exit(1)
 }
-console.log('MCP check passed: 4 tools, resources and the 500-character cap.')
+console.log('MCP check passed: 3 tools, resources and the 500-character cap.')
