@@ -1,0 +1,37 @@
+---
+title: For developers
+description: The docs MCP server's address, transport, tools and resources.
+---
+
+| | |
+| --- | --- |
+| Address | `https://docs.frankquotes.com/mcp` |
+| Transport | Streamable HTTP, stateless. No sessions. |
+| Sign-in | None. Read-only, public. |
+| Input limit | Each text input has a length limit, shown in the tool's schema |
+
+## Tools
+
+All three are read-only.
+
+| Tool | Input | Output |
+| --- | --- | --- |
+| `search_docs` | `query`: what someone wants to know | Up to 5 pages, each with its title, address and a short excerpt |
+| `read_page` | `url_or_slug`: a full address, a path like `/quotes/sending`, or a slug like `quotes/sending` | The page as Markdown. An unknown page gets a not-found answer. |
+| `list_pages` | none | Every page's title, address and one-line description |
+
+The server's instructions tell the assistant to answer only from the pages, and to suggest [support@frankquotes.com](mailto:support@frankquotes.com) when they don't cover a question.
+
+## Resources
+
+Each page is also a resource at `docs://<slug>`, like `docs://quotes/sending`, as Markdown. The home page is `docs://index`.
+
+## Plain text, without MCP
+
+- [/llms.txt](/llms.txt) lists every page.
+- [/llms-full.txt](/llms-full.txt) has every page in one file.
+- Add `.md` to any page's address for its Markdown, like [/quotes/sending.md](/quotes/sending.md).
+
+## Sign-in checks
+
+The server has no sign-in. When a client checks for one, `/.well-known/oauth-*` and `/register` answer a short JSON 404 by design. The client should then connect with no sign-in.
