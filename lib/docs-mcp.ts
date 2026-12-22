@@ -92,7 +92,9 @@ export function registerDocsTools(server: McpServer) {
       for (const result of await search.search(query)) {
         const url = result.url.split('#')[0]
         const page = source.getPage(slugsFrom(url) ?? [])
-        if (!page) continue
+        // Skip the pages about this server (content/docs/ai): they quote example questions word for word, so they
+        // would crowd out the page that answers them.
+        if (!page || page.slugs[0] === 'ai') continue
         if (!pages.has(url)) {
           if (pages.size === SEARCH_LIMIT) continue
           pages.set(url, { title: page.data.title, url: pageUrl(url), description: page.data.description ?? '', heading: '', sentence: '' })

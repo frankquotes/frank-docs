@@ -1,0 +1,20 @@
+---
+title: Troubleshooting
+description: What to do if your AI won't connect, or says something wrong.
+---
+
+## It says connected, but sign-in failed
+
+This is harmless. The docs server has no sign-in. Some assistants check for one when they connect, and report the missing sign-in as a failure. If the assistant lists the tools **search_docs**, **read_page** and **list_pages**, it's working.
+
+## It says not connected
+
+1. Check the address is exactly `https://docs.frankquotes.com/mcp`, with no space or slash at the end.
+2. Check you chose no sign-in.
+3. Restart your assistant, or turn the connector off and on again.
+
+If it still won't connect, email [support@frankquotes.com](mailto:support@frankquotes.com) with the name of your assistant and what it says.
+
+## It made something up
+
+The assistant should only say what these pages say, but AI assistants can still get things wrong. Check the page it links to. If the answer doesn't match, email [support@frankquotes.com](mailto:support@frankquotes.com) with your question and its answer, so we can fix the docs.
