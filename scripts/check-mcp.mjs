@@ -9,6 +9,7 @@
 // - list_pages lists every page in /llms.txt
 // - each page is a resource at docs://<slug>
 // - text over 500 characters is refused
+// - the sign-in checks clients make (/.well-known/oauth-*, /register) get a JSON 404
 //
 // Usage: node scripts/check-mcp.mjs [port]. Nothing is left running: the server stops when the check ends.
 
@@ -84,6 +85,23 @@ try {
     hello.result?.instructions?.trim().endsWith('suggest contacting support@frankquotes.com.'),
     "initialize: the instructions don't end with the support address.",
   )
+  check(
+    hello.result?.instructions?.includes('Only say what the pages say.'),
+    "initialize: the instructions don't say to keep to the pages.",
+  )
+
+  // No sign-in: a client's sign-in checks get a short JSON 404, never the site's HTML page.
+  for (const path of ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server', '/register']) {
+    for (const method of ['GET', 'POST']) {
+      if (method === 'POST' && path !== '/register') continue
+      const res = await fetch(origin + path, { method })
+      const body = await res.text()
+      check(
+        res.status === 404 && res.headers.get('content-type')?.includes('application/json') && body.includes('no sign-in'),
+        `${method} ${path} answered ${res.status} ${res.headers.get('content-type')}, not a JSON 404.`,
+      )
+    }
+  }
 
   // The three tools
   const tools = (await rpc('tools/list')).result?.tools ?? []

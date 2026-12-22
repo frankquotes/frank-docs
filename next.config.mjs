@@ -12,10 +12,18 @@ const config = {
     ]
   },
   async rewrites() {
-    return [
-      // A Markdown copy of every page: /getting-started/signing-in.md (lib/source.ts, docsLlms).
-      { source: '/:path*.md', destination: '/llms.mdx/:path*.md' },
-    ]
+    return {
+      // Before the docs pages, so the docs' catch-all route never answers these.
+      beforeFiles: [
+        // The MCP server has no sign-in. A client's sign-in checks get a JSON 404 (app/api/no-sign-in/route.ts).
+        { source: '/.well-known/:name(oauth-[^/]*)/:rest*', destination: '/api/no-sign-in' },
+        { source: '/register', destination: '/api/no-sign-in' },
+      ],
+      afterFiles: [
+        // A Markdown copy of every page: /getting-started/signing-in.md (lib/source.ts, docsLlms).
+        { source: '/:path*.md', destination: '/llms.mdx/:path*.md' },
+      ],
+    }
   },
 }
 
