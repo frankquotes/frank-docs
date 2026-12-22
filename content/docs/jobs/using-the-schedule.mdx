@@ -7,7 +7,7 @@ The Schedule shows your techs' work, one lane per tech. Open it from **Schedule*
 
 The Schedule shows in the menu only when Jobs is turned on for your workshop. When it is off, there is no **Schedule** in the menu.
 
-> **Gap:** Who can see and do what on the Schedule isn't set yet, and comes with roles (frank #619).
+> **Gap:** Who can see and change the Schedule comes with roles (frank #619), and until then every staff member can book, move and give a job to a tech.
 
 ## Find your way around
 
@@ -30,8 +30,6 @@ If the board can't load, the page says **The Schedule didn't load. Refresh to tr
 
 On a phone the Schedule shows a list by tech instead of the board. See [The Schedule on your phone](/jobs/schedule-on-your-phone).
 
-> **Gap:** **Book a job**, moving a booking and giving a job to a tech aren't on the Schedule yet, and come after frank PR #616.
-
 ## Day
 
 **Day** shows one day as a timeline. The hours run left to right along the top, with one lane for each tech.
@@ -43,13 +41,15 @@ On a phone the Schedule shows a list by tech instead of the board. See [The Sche
 - When two bookings for one tech overlap, the cards stack one under the other, so neither hides.
 - A day booking has no set time. Its card has a dashed border.
 
-Tap a card to open the job. See [The quote page](/quotes/the-quote-page).
+Tap a card to move it. The **Move booking** panel opens. See [Move a booking](#move-a-booking). A finished card opens the job instead. See [The quote page](/quotes/the-quote-page).
 
-> **Gap:** Dragging a card to move it isn't built yet, so **Undo last move** shows under the board but can't be pressed (after frank PR #616).
+> **Gap:** Dragging a card isn't built yet, and **Undo last move** shows under the board but can't be pressed.
 
 ## 3 days and 5 days
 
 **3 days** and **5 days** show lists, not timelines. Each tech has a row, with one box for each day. The days counted are the days any of your techs work.
+
+Each day uses that tech's own hours for that day. Under the tech's name are their hours, like "7 am to 3:30 pm". When their hours aren't the same on every day shown, it says **Hours vary**.
 
 - Each day's heading shows the date, and the hours booked against the hours your techs have, like "24 h 15 of 31 h". Today's heading is darker.
 - Each box has a bar that fills as the day is booked. It is green while there is room, yellow when the day is nearly full, and red when it is over.
@@ -57,7 +57,7 @@ Tap a card to open the job. See [The quote page](/quotes/the-quote-page).
 - Each row shows the start time, the car, the rego and how long it takes. When a row is short of room, the length goes first, then the rego, so the car always shows. On **5 days** the rows are narrower and the time is shorter.
 - A day a tech doesn't work shows **Day off**.
 
-Tap a row to open the job.
+Tap a row to open the job. To move a booking on a laptop, tap its card on **Day**.
 
 ## What a booking card shows
 
@@ -95,7 +95,9 @@ Under the board is a line of warnings, each with a yellow dot. A warning never s
 
 Today the Schedule warns when a job kind needs a skill and the tech it is booked on doesn't have it. The warning names the car, the tech and the time, and ends with **Move it, or keep it.** The skill comes from **Needs skill** on the job kind in Settings.
 
-> **Gap:** Warnings for clashes and for a tech booked over their hours aren't built yet (not in frank PR #616).
+This line doesn't cover clashes or hours yet. The **Book a job**, **Give to a tech** and **Move booking** panels do. See [Warnings while you choose](#warnings-while-you-choose).
+
+> **Gap:** The warnings line under the board doesn't warn about clashes or a tech booked over their hours yet.
 
 ## The rail
 
@@ -130,9 +132,91 @@ The number beside **To book** counts every job still to book. The list shows the
 
 When there is nothing to book, it says **All booked**.
 
-> **Gap:** Booking a job from **To book**, or dragging it onto a tech's lane, comes after frank PR #616.
+Each job has a **Book** button. See [Book a job](#book-a-job). A booking that doesn't have a tech yet has **Give to a tech** instead. See [Give a booking to a tech](#give-a-booking-to-a-tech).
+
+> **Gap:** Dragging a job from **To book** onto a tech's lane isn't built yet.
 
 > **Gap:** **To book** doesn't show the customer's preferred day yet (not in frank PR #616).
+
+## Book a job
+
+There are two ways to start:
+
+- In **To book**, press **Book** on the job.
+- On the job's own page, a card says **Not booked**. Press its **Book** button. The Schedule opens with the job ready to book. The card shows only when Jobs is on for the job's shop, the job is **Accepted** or **Booked**, and nothing is booked for it yet.
+
+The **Book a job** panel opens. On a laptop it comes in from the right. On a phone it comes up from the bottom. The job is at the top, in its kind's colour, with the car, the rego and what it is for.
+
+1. Under **Kind**, tap the job kind.
+2. Under **Tech**, tap who should do it. If you don't know yet, tap **No tech yet**.
+3. Under **Day**, tap the day. For a day that isn't shown, see [Another day](#another-day).
+4. Under **Time**, tap a start time, or **Any time** for a day booking with no set time.
+5. Check the line above the button, like "Sam, Tue 5 Jan, 1 pm, 30 min".
+6. Press **Book**.
+
+**Book** stays greyed out until you pick a kind and a time.
+
+Frank offers only that tech's free times that day, on the half hour. On today, it doesn't offer a time that has passed. Until you pick a tech, and with **No tech yet**, the only time is **Any time**.
+
+If the tech isn't working that day, it says so, like **Sam is off on Wed 6 Jan.** If there are no times to pick, it says **No free times. Pick another day or tech.**
+
+If you change the kind, the tech or the day, Frank keeps your time when it is still free. If it isn't, pick a new one.
+
+The booked length is the kind's **Standard minutes**. If the kind has none, it is the labour on the quote. The tech's **Time multiplier** is then put on top. If there is nothing to go on, the panel says **This job has no length. Give the kind a standard time in Settings, Jobs, or add labour to the quote.**
+
+Once it is booked, the panel closes and the board shows the booking. A job booked with **No tech yet** stays in **To book** until you give it a tech.
+
+If the booking can't be saved, the panel says why in red, like **That didn't save. Try again.**
+
+## Give a booking to a tech
+
+A booking with no tech yet has **Give to a tech** in **To book**.
+
+1. Press **Give to a tech**. The **Give to a tech** panel opens, with the job at the top.
+2. Under **Tech**, tap who should do it.
+3. Press **Give**.
+
+**Give** stays greyed out until you pick a tech. The booking keeps its day and time. If it can't be saved, the panel says why in red.
+
+## Move a booking
+
+On **Day**, tap a card that isn't finished. The **Move booking** panel opens.
+
+The job is at the top, in its kind's colour, with the car, the rego, the kind and what it is for. Under that is where it is now, like "Sam, Tue 5 Jan, 1 pm, 30 min".
+
+1. Under **Tech**, tap who should do it.
+2. Under **Day**, tap the day. For a day that isn't shown, see [Another day](#another-day).
+3. Under **Time**, tap a start time. A day booking can stay at **Any time**.
+4. Check the new place shown above the button.
+5. Press **Move booking**.
+
+**Move booking** stays greyed out until you pick a time and change something.
+
+The times work as they do in **Book a job**. If the new tech has a different **Time multiplier**, the booked length changes to suit them. To see the whole job, press **Open the job**.
+
+When the move is saved, a message says **Moved**. If it isn't, the message says **Didn't move**, with the reason. For example, if someone else moved the booking first, it says **Someone just moved this. Showing the latest.** Either way, the board then shows the latest.
+
+On a phone, tapping a booking opens the **Move booking** screen instead. See [The Schedule on your phone](/jobs/schedule-on-your-phone).
+
+## Another day
+
+**Book a job** and **Move booking** offer a few days, starting from the day you are looking at. For a day further out, press **Another day** under **Day** and pick a date. You can't pick a day before today.
+
+While Frank reads that day, it says **Reading that day…**. Then the day is added to **Day** and picked, with its free times. If it can't be read, it says **That day didn't load. Try again.**
+
+## Warnings while you choose
+
+**Book a job**, **Give to a tech** and **Move booking** show warnings above the button as you choose. Each has a yellow dot. A warning never stops you. It tells you what to check.
+
+- A missing ticket, like **Alex doesn't have the rego ticket this job needs.** The ticket comes from **Needs skill** on the job kind in Settings.
+- A day off, like **Alex isn't working that day.**
+- Outside that day's hours, like **Finishes at 4 pm, after Alex's day ends at 3:30 pm.** or **Starts before Alex's day begins at 7 am.**
+- A clash, like **Sam has another job at that time.** or **Sam has 2 other jobs at that time.**
+- When you move a booking for a customer who is waiting at the workshop to a later time: **The customer is waiting for this car. This moves it later.**
+
+There are no warnings until you pick a tech and a time. **No tech yet** has none.
+
+> **Gap:** The warnings don't check the time promised to the customer yet.
 
 ## The wall screen
 

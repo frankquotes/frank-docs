@@ -7,9 +7,9 @@ On a phone, the Schedule is a list. Each tech's bookings sit under their name, o
 
 The Schedule shows only when Jobs is turned on for your workshop. For the full Schedule on a bigger screen, see [Using the Schedule](/jobs/using-the-schedule).
 
-> **Gap:** There is no way to open the Schedule on a phone yet, and which screens get this list instead of the full Schedule is set when its page is built (F-314).
+Open it from **Schedule** in the menu.
 
-> **Gap:** Who can move a booking is not set yet, because roles are still being built (frank issue #619).
+> **Gap:** Who can move a booking comes with roles (frank #619), and until then every staff member can move one.
 
 ## Pick a day
 
@@ -17,8 +17,6 @@ The date sits at the top, with an arrow either side.
 
 1. Tap the left arrow for the previous day, or the right arrow for the next day.
 2. Tap **Today** to come back to today.
-
-> **Gap:** The arrows and **Today** don't change the day yet. They are wired when the Schedule gets its page (F-314).
 
 ## Pick a tech
 
@@ -67,19 +65,25 @@ Tap a finished job to open the job itself.
 
 Below the techs are three folds. Tap one to open it. Each shows a count.
 
-- **To book.** Jobs still waiting for a time. Each shows the car, the rego, what it is for, the customer's preferred day if they gave one, and how long it takes. When there are none, it says **All booked**.
+- **To book.** Jobs still waiting for a time. Each shows the car, the rego, what it is for, and how long it takes. A booking with no tech yet also says its day, like "Today, no tech". When there are none, it says **All booked**.
 - **Finished, to check.** Jobs a tech has finished. Each shows who finished it. When there are none, it says **Nothing to check**.
 - **Parked, waiting on parts.** Each shows the part, the supplier and the day it is expected, like **Expected Wed 6 Jan.**, and how many days it has been parked, like **Day 3**. When there are none, it says **No parked jobs**. If some haven't been updated today, the count shows how many, like **2 to update**.
 
 Each row has a small swatch in its job type's colour. Tap a row to open the job.
+
+> **Gap:** **Finished, to check** and **Parked, waiting on parts** stay empty until their lists are built.
+
+To book a job from your phone, open the job and press **Book** on its **Not booked** card. The **Book a job** panel comes up from the bottom. See [Book a job](/jobs/using-the-schedule#book-a-job).
+
+> **Gap:** On a phone, **To book** has no **Book** or **Give to a tech** button yet.
 
 ## Move a booking
 
 1. Tap a booking in a tech's list. The **Move booking** page opens.
 2. At the top, check the job: the car, the rego, the job type and what it is for. Under that is where it is now, like Sam, Tue 5 Jan, 1 pm, 30 min.
 3. Under **Tech**, tap who should do it.
-4. Under **Day**, tap the day.
-5. Under **Time**, tap a start time. Frank offers only that tech's free times that day, on the half hour. A booking with **Any time** can stay that way.
+4. Under **Day**, tap the day. For a day that isn't shown, tap **Another day** and pick a date. See [Another day](/jobs/using-the-schedule#another-day).
+5. Under **Time**, tap a start time. Frank offers only that tech's free times that day, on the half hour. On today, it doesn't offer a time that has passed. A booking with **Any time** can stay that way.
 6. Check the new place shown above the button.
 7. Tap **Move booking**.
 
@@ -91,12 +95,13 @@ If there are no times to pick, the page says **No free times. Pick another day o
 
 To go back without moving it, tap the back arrow at the top. To see the whole job, tap **Open the job**.
 
-> **Gap:** Moving a booking on a phone doesn't save yet (F-306).
+When the move is saved, you are back on the day and a message says **Moved**. If it isn't, the message says **Didn't move**, with the reason. For example, if someone else moved the booking first, it says **Someone just moved this. Showing the latest.** Either way, the list then shows the latest.
 
 ## Warnings
 
 Some moves show a warning above the button. A warning never stops you. It tells you what to check.
 
 - **The customer is waiting for this car. This moves it later.**
-- **Alex has no rego ticket.** This shows for a **Pink slip** or **Blue slip** moved to a tech without a rego ticket.
-- **Finishes at 4 pm, after Alex's day ends at 3:30 pm.**
+- A missing ticket, like **Alex doesn't have the rego ticket this job needs.** The ticket comes from **Needs skill** on the job kind in Settings.
+- Outside that day's hours, like **Finishes at 4 pm, after Alex's day ends at 3:30 pm.**
+- A clash, like **Sam has another job at that time.** or **Sam has 2 other jobs at that time.**
