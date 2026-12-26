@@ -107,14 +107,18 @@ On **3 days** and **5 days** the rail has **To book**, and the load for each day
 Jobs a tech has marked as done wait here to be checked. Each shows its job kind's colour, the car, the rego and who finished it. When there are none, it says **Nothing to check**.
 
 - **Open** opens the job.
-- **Check** opens **Check the job**. Owners and staff see it.
+- **Check** opens **Check the job**. Owners, managers and staff see it.
 
 In **Check the job**:
 
 1. Read the **Write-up**. It is what the customer will read, so edit it before you complete. If the tech didn't write one, it says **No write-up yet**.
 2. Press **Check and complete**. The job is complete, and it leaves the list.
 
+If you marked the job done yourself, Frank asks **You did this job yourself. Complete it anyway?** Press **Yes, complete it**, or **Not now** to leave it for someone else to check.
+
 If the write-up is empty, Frank asks you to **Write what was done before you complete.**
+
+If a tech added an item that isn't priced yet, Frank lists it and offers **Price the items**. See [Items on a job](/jobs/items#before-the-job-is-checked).
 
 To send the job back to the tech instead, write a **Note for the tech** if you like, then press **Send back**. The note is optional. Say what to look at again. The job goes back to **In progress**.
 
@@ -141,6 +145,8 @@ Jobs waiting on parts. Each shows the car, the rego and each part, with where it
 When the last part arrives, the job goes back to **In progress** and leaves the list.
 
 If a change can't be saved, a message says **Didn't save**, with the reason.
+
+To tell the customer where the parts are up to, press **Send update**. See [Send update](#send-update).
 
 The job's **Timeline** records each step, like **Ordered parts**, **Marked parts as arrived**, **Checked and completed the job** and **Sent the job back to the tech**.
 
@@ -247,7 +253,33 @@ When the move is saved and something needs a look, a message says so, titled **M
 
 On **3 days** and **5 days**, drag a card to another day or tech.
 
+If the customer was told about the booking, Frank offers to tell them the new time. See [After a drag](#after-a-drag).
+
 To take a move back, press **Undo last move**. It takes back your last drag, including a run of arrow presses.
+
+## Tell the customer
+
+Frank can message the customer when you book a job, move it, park it for parts or complete it. Nothing goes on its own. A person always presses.
+
+**Book a job**, **Move booking** and **Check the job** have a **Tell the customer** tick box. Under it, Frank shows how it goes, like **by text and email**, and the message after **The customer gets**.
+
+- **Book a job.** Once you pick a day and time, the box shows. It starts ticked for a job's first booking.
+- **Move booking.** When the day or time changes, the box shows with the new time. It starts ticked if the customer was told about this booking.
+- **Check the job.** The box starts ticked, with the message that the car is ready. If the complete is refused, nobody is told. **Send back** has no box.
+
+The booking or the complete is saved first and stands. Then the message goes, and Frank says what went, like **Customer told by email and text**. If it didn't go, Frank says **The customer wasn't told**, with the reason.
+
+If the same message went today, the box starts unticked and says **Sent today at**, with the time. You can still tick it. If there's no email or mobile to send to, the box says **Can't be sent:** and why.
+
+### After a drag
+
+When you drag a booking the customer was told about to another day or time, a yellow message says **The customer has the old time**. Press **Tell the customer** on it to see the message, then press **Send**. Changing only the length tells nobody.
+
+### Send update
+
+Each job under **Parked, waiting on parts** has **Send update**. It shows the parts message as it will go. Press **Send** to send it.
+
+The job's **Timeline** records each message, like **Texted the customer the booking** or **Emailed the customer that the car is ready**.
 
 ## Another day
 
