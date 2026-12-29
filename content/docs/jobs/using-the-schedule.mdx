@@ -70,6 +70,7 @@ Colour means work left to do.
 - A booking with no kind yet is **Uncategorised**, with its own colour.
 - A finished booking loses its colour. It is plain white, or hollow in the dark theme. So as the day runs, white builds up on the left.
 - Once a finished job has been checked and released, its card has a green tick.
+- A job waiting on parts is faded. Its booking stays where it is, but its time counts as free, so you can book another job there.
 
 A coloured card on the red line with no strip is under way. There is no separate "in progress" label.
 
@@ -139,14 +140,38 @@ The box is a warning only. You can still press **Check and complete**. See [Chec
 
 ## Parked, waiting on parts
 
-Jobs waiting on parts. Each shows the car, the rego and each part, with where it is up to: **To order**, **Ordered** or **Arrived**, and the day it is due, like "due Wed 6 Jan". When there are none, it says **No parked jobs**.
+Jobs on hold until a part comes in. Each shows the car, the rego and the job's **Parts** and **Fixed price** lines. When there are none, it says **No parked jobs**.
 
-- Press **Ordered** when you order a part.
-- Press **Arrived** when it comes in.
+### Hold a job for parts
 
-When the last part arrives, the job goes back to **In progress** and leaves the list.
+1. On **Day**, press the job's card.
+2. Press **Hold for parts**.
 
-If a parked job has every part in already, it shows **Back on the board**. Press it to book the job again in **Book a job**.
+The job moves to **Parked, waiting on parts**. If a clock is running on it, it stops. The booking stays where it is, faded.
+
+You can hold a job before anyone starts it, or while it's under way. A tech can do it too. They tap **Stop** on [My day](/jobs/your-day#start-and-stop) and pick **Waiting on parts**.
+
+### Mark the parts
+
+Mark every part you're waiting for. Frank only waits for the ones you've marked.
+
+1. Press **Mark ordered** beside the part.
+2. Under **Due when?**, pick the day, or press **Another day**. If you don't know, pick **Don't know**.
+3. Press **Mark ordered**. The part now says **Ordered**, and the day it's due, like "due Wed 6 Jan".
+4. When it comes in, press **Mark arrived**.
+
+If the part is already in, press **Mark arrived** without ordering it. To change the due day, press **Change day**, pick a new one and press **Save**.
+
+### Put the job back on the board
+
+When the last part you marked arrives, the job comes off hold and Frank asks where to put it:
+
+- If its booking is still to come, **Move booking** opens. Pick a new time, or close it to leave the booking where it is.
+- If its day has gone, or it's booked today and already started, **Book a job** opens for the rest of the job.
+
+If the part isn't on the list, there is nothing to mark. When it's in, press **Back on the board**. Frank asks where to put the job in the same way.
+
+If you close the panel without booking, the job isn't lost. It shows in [To book](#to-book) once it has no booking from today on.
 
 If a change can't be saved, a message says **Didn't save**, with the reason.
 
@@ -158,6 +183,7 @@ The job's **Timeline** records each step, like **Ordered parts**, **Marked parts
 
 **To book** lists the work that isn't on the board yet:
 
+- jobs under way with nothing booked from today on. These come first, and show the day they were last booked, like **Was Thu 31 Dec**. It might be back from parts, or have run into another day.
 - every **Accepted** or **Booked** job with nothing booked on the Schedule, on any day
 - bookings on the days you are looking at that don't have a tech yet
 
@@ -178,7 +204,7 @@ Each job has a **Book** button. See [Book a job](#book-a-job). A booking that do
 There are two ways to start:
 
 - In **To book**, press **Book** on the job.
-- On the job's own page, a card says **Not booked**. Press its green **Book** button. The Schedule opens with the job ready to book. The card shows only when Jobs is on for the job's shop, the job is **Accepted** or **Booked**, and nothing is booked for it yet.
+- On the job's own page, a card says **Not booked**. Press its green **Book** button. The Schedule opens with the job ready to book. The card shows only when Jobs is on for the job's shop, the job is **Accepted** or **Booked**, and nothing is booked for it yet. It comes back if the job's last booked day has gone and the work isn't finished.
 
 The **Book a job** panel opens. On a laptop it comes in from the right. On a phone it comes up from the bottom. The job is at the top, in its kind's colour, with the car, the rego and what it is for.
 
@@ -281,7 +307,13 @@ When you drag a booking the customer was told about to another day or time, a ye
 
 ### Send update
 
-Each job under **Parked, waiting on parts** has **Send update**. It shows the parts message as it will go. Press **Send** to send it.
+A job under **Parked, waiting on parts** has **Send update** once one of its parts is marked as ordered. It shows the parts message as it will go, with the day the part is due if you picked one. Press **Send** to send it.
+
+### On the customer's page
+
+When you complete a job, the customer's page changes too, even if you don't send a message. Under **What happens next**, it says **The work on your car is finished.** It then says to call your workshop to arrange pick-up, with your number. If there's no number, it says you'll be in touch.
+
+It changes only when you press **Check and complete**. A job a tech has marked as done, but nobody has checked, still says you've booked it in.
 
 The job's **Timeline** records each message, like **Texted the customer the booking** or **Emailed the customer that the car is ready**.
 
